@@ -1,0 +1,24 @@
+// SPDX-License-Identifier: Apache-2.0
+// Prisma WASM-compatible schema (no binaryTargets) for Termux ARM64 & Edge runtimes.
+
+generator client {
+  provider        = "prisma-client-js"
+  previewFeatures = ["driverAdapters"]
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model ComplianceAudit {
+  id                  String   @id @default(cuid())
+  domain              String
+  entityRef           String
+  passed              Boolean
+  violationsJson      String
+  auditReceiptSha256  String   @unique
+  createdAt           DateTime @default(now())
+
+  @@index([domain, createdAt])
+}
